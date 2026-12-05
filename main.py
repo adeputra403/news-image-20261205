@@ -2,6 +2,10 @@
 
 Deterministic: the same bytes every run. Standard library only.
 Local run: MAKEFUN_OUTPUT_DIR=out python3 main.py
+
+Poster v2 (2026-12-06): footer enlarged to 88 px with a Sources line,
+panel gutters widened to 10 px with 2 px navy outlines; poster still
+1024x1024, 6 panels, same stories and header.
 """
 import hashlib
 import os
@@ -64,6 +68,6 @@ size = os.path.getsize(DST)
 if size > MAX_BYTES:
     raise SystemExit(f"entry.png is {size} bytes, over the 1 MiB limit")
 w, h = _dimensions(DST)
-if w > MAX_DIM or h > MAX_DIM:
-    raise SystemExit(f"entry.png is {w}x{h}, over the 1024x1024 limit")
+if w != MAX_DIM or h != MAX_DIM:
+    raise SystemExit(f"entry.png is {w}x{h}, must be exactly 1024x1024")
 print(f"entry.png OK: {w}x{h}, {size} bytes, sha256 {_sha256(DST)[:16]}...")
