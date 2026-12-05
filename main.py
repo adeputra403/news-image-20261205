@@ -53,6 +53,10 @@ def _dimensions(path):
 
 
 os.makedirs(OUT, exist_ok=True)
+if not os.path.isfile(SRC):
+    raise SystemExit(f"bundled poster missing: {SRC}")
+if os.path.getsize(SRC) == 0:
+    raise SystemExit("bundled poster is empty")
 shutil.copyfile(SRC, DST)
 if _sha256(SRC) != _sha256(DST):
     raise SystemExit("entry.png copy failed integrity check")
